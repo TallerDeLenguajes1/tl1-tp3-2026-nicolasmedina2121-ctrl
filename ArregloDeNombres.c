@@ -3,6 +3,8 @@
 #include <stdlib.h>
 #define CANT_NOMBRES 5
 
+void MostrarPersonas(char *nombres[], int cantidad);
+
 int main(){
     char *nombres[CANT_NOMBRES];
     char buffer[50];
@@ -12,8 +14,16 @@ int main(){
         nombres[i] = (char *)malloc(strlen(buffer) + 1);
         strcpy(nombres[i], buffer);
     }
-    // Liberar la memoria asignada
+    MostrarPersonas(nombres, CANT_NOMBRES);
+
     for(int i = 0; i < CANT_NOMBRES; i++){
         free(nombres[i]);
+    }
+}
+
+void MostrarPersonas(char *nombres[], int cantidad){
+    printf("Los nombres ingresados son:\n");
+    for(int i = 0; i < cantidad; i++){
+        puts(nombres[i]);
     }
 }
